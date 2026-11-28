@@ -99,6 +99,12 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  typescript: {
+    // With isolated installs (bun/pnpm) only the layer can resolve @nuxt/content. Without a path
+    // entry the app's generated collection types augment a module the layer files never import,
+    // so `Collections` and `DocsCollectionItem` come out empty in type checks. Types only.
+    hoist: ["@nuxt/content"],
+  },
   nitro: {
     externals: {
       // `@nuxtjs/mdc` inlines `yaml`, so Nitro bundles a second copy next to the one `remark-mdc` loads.

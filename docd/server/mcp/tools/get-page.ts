@@ -1,4 +1,3 @@
-import type { Collections } from "@nuxt/content";
 import { queryCollection } from "@nuxt/content/server";
 import { z } from "zod";
 
@@ -40,7 +39,7 @@ WORKFLOW: This tool returns the complete page content including title, descripti
     const siteUrl = getRequestURL(event).origin || inferSiteURL();
 
     try {
-      const page = await queryCollection(event, "docs" as keyof Collections)
+      const page = await queryCollection(event, "docs")
         .where("path", "=", path)
         .select("title", "path", "description")
         .first();

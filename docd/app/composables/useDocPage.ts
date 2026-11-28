@@ -1,6 +1,8 @@
-import type { Collections, ContentNavigationItem, PageCollectionItemBase } from "@nuxt/content";
+import type { ContentNavigationItem } from "@nuxt/content";
 import { findPageHeadline } from "@nuxt/content/utils";
 import { kebabCase } from "lodash-es";
+
+import type { DocPageItem } from "../utils/docPage";
 
 export const useSearchModal = () => useState("docSearchModal", () => false);
 
@@ -12,7 +14,7 @@ export const useSearchModal = () => useState("docSearchModal", () => false);
  * route. Otherwise a component that stays mounted while you navigate (like the search dialog)
  * would refresh the shared `landing` entry with another page's path and store `null` in it.
  */
-export const useDocPageData = <T = PageCollectionItemBase>(collection: "docs" | "landing") => {
+export const useDocPageData = <T = DocPageItem>(collection: "docs" | "landing") => {
   const route = useRoute();
   const isLanding = collection === "landing";
 
@@ -37,7 +39,7 @@ export const useDocPage = async () => {
           return Promise.resolve(null);
         }
 
-        return queryCollectionItemSurroundings("docs" as keyof Collections, route.path, {
+        return queryCollectionItemSurroundings("docs", route.path, {
           fields: ["title", "description", "path"],
         }).where("path", "NOT LIKE", "%/.navigation");
       },
@@ -45,10 +47,10 @@ export const useDocPage = async () => {
     ),
     useAsyncData(
       () => `navigation_docs`,
-      () => queryCollectionNavigation("docs" as keyof Collections, ["label", "target"]),
+      () => queryCollectionNavigation("docs", ["label", "target"]),
       {
         watch: [() => route.path],
-        getCachedData: getSharedCachedData,
+        getCachedData: getSharedCachedData<ContentNavigationItem[]>,
         transform: (data: ContentNavigationItem[]) =>
           data.find((item) => item.path === "/docs")?.children || data,
       }

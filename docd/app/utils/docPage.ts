@@ -1,10 +1,14 @@
-import type { Collections, PageCollectionItemBase } from "@nuxt/content";
+import type { DocsCollectionItem, LandingCollectionItem } from "@nuxt/content";
 import { kebabCase } from "lodash-es";
 
-import type { AsyncDataRequestContext, NuxtApp } from "#app";
+import type { AsyncDataOptions, NuxtApp } from "#app";
 
 type DocCollection = "docs" | "landing";
-type DocPage = PageCollectionItemBase | null;
+/** A page from either collection. Both share the frontmatter schema from `content.config.ts`. */
+export type DocPageItem = DocsCollectionItem | LandingCollectionItem;
+type DocPage = DocPageItem | null;
+/** The third argument Nuxt passes to `getCachedData`. */
+type CachedDataContext = Parameters<NonNullable<AsyncDataOptions<unknown>["getCachedData"]>>[2];
 
 /** Keys of pages the layout middleware loaded for the current navigation. */
 const seeded = new WeakMap<NuxtApp, Set<string>>();
@@ -15,11 +19,7 @@ export const docPageKey = (collection: DocCollection, path: string) =>
 
 /** Queries a single page of a collection by path. */
 export const fetchDocPage = (collection: DocCollection, path: string): Promise<DocPage> =>
-  (
-    queryCollection(collection as keyof Collections)
-      .path(path)
-      .first() as Promise<DocPage>
-  ).then((page) => page ?? null);
+  (queryCollection(collection).path(path).first() as Promise<DocPage>).then((page) => page ?? null);
 
 /**
  * Data that is safe to reuse for a first `useAsyncData` call: what the server rendered (while
@@ -40,7 +40,7 @@ const readCachedData = (key: string, nuxtApp: NuxtApp): unknown => {
 export const getSharedCachedData = <T>(
   key: string,
   nuxtApp: NuxtApp,
-  ctx: AsyncDataRequestContext
+  ctx: CachedDataContext
 ): T | undefined => (ctx.cause === "initial" ? (readCachedData(key, nuxtApp) as T) : undefined);
 
 /**

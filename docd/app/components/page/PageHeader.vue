@@ -9,14 +9,14 @@
     <div class="flex flex-col gap-4">
       <UiFancyIcon
         v-if="page?.fancyIcon && page.fancyIcon.icon"
-        :theme="page.fancyIcon.theme ?? 'modern-neue'"
-        :color="page.fancyIcon.color ?? 'primary'"
-        :size="page.fancyIcon.size ?? 'lg'"
+        :theme="(page.fancyIcon.theme as FancyIconProps['theme']) ?? 'modern-neue'"
+        :color="(page.fancyIcon.color as FancyIconProps['color']) ?? 'primary'"
+        :size="(page.fancyIcon.size as FancyIconProps['size']) ?? 'lg'"
         class="shrink-0 text-foreground/70"
         :icon="page.fancyIcon.icon"
       />
       <UiFancyIcon
-        v-else-if="page?.navigation && page.navigation.icon && typeof page.navigation === 'object'"
+        v-else-if="typeof page?.navigation === 'object' && page.navigation.icon"
         theme="modern-neue"
         size="lg"
         class="shrink-0 text-foreground/70"
@@ -54,15 +54,18 @@
 </template>
 
 <script lang="ts" setup>
+  import type UiFancyIcon from "../Ui/FancyIcon.vue";
+
+  // Frontmatter values are plain strings; the component validates nothing at runtime either
+  type FancyIconProps = InstanceType<typeof UiFancyIcon>["$props"];
+
   const { headline, page } = await useDocPage();
   const { isDashed } = useDocd();
 
   const hasFancyIcon = computed(() => {
     return (
       (page.value?.fancyIcon && page.value.fancyIcon.icon) ||
-      (page.value?.navigation &&
-        page.value.navigation.icon &&
-        typeof page.value.navigation === "object")
+      (typeof page.value?.navigation === "object" && page.value.navigation.icon)
     );
   });
 </script>
