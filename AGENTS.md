@@ -64,7 +64,7 @@ Module order in `docd/nuxt.config.ts` is load-bearing.
 - `site.url` resolution: `site.url` in `nuxt.config.ts`, then env vars (`NUXT_SITE_URL`, Vercel/Netlify/Cloudflare vars) via `resolveSiteURL` in `docd/utils/meta.ts`. `inferSiteURL` keeps an explicit `http://`.
 - `nuxt-llms` disables `/llms.txt` completely without a domain, so `config.ts` falls back to `http://localhost:3000`. Do not remove that fallback.
 - Production builds warn when no site URL is set. Keep that warning if you touch `config.ts`.
-- `appConfig.seo` (`titleTemplate`, `title`, `description`) is applied in `app.vue` and `error.vue` with `useSeoMeta` getters. Pages override title/description from frontmatter. It is also exposed in `nuxt.schema.ts` for Studio, so keep the schema and the `app.config.ts` types in sync with real behavior.
+- `appConfig.seo` (`titleTemplate`, `title`, `description`) is applied in `app.vue` and `error.vue` with `useSeoMeta` getters. Pages override title/description from frontmatter. Its types live in `docd/app/app.config.ts` (`AppConfigInput` for input, `CustomAppConfig` for `useAppConfig()`). There is no `nuxt.schema.ts`: nuxt-studio 1.x never read it, and Content v4 drops `@nuxt/content/preview`.
 - The sitemap is a custom route (`server/routes/sitemap.xml.ts`), not `@nuxtjs/sitemap`. Unknown frontmatter keys live under `page.meta`, so `sitemap: false` is read from `page.meta.sitemap`.
 - OG helpers (`app/utils/og.ts`) intentionally do not strip dots or commas: `nuxt-og-image` >= 6.10.3 handles them.
 - Nitro server code has `getSiteConfig(event)` auto-imported, not `useSiteConfig`. App code needs explicit `import { joinURL } from "ufo"`.
@@ -272,4 +272,6 @@ This does not rely on Nuxt Content transformers.
 
 Docd was modeled on [Docus](https://github.com/nuxt-content/docus). To sync, clone it somewhere temporary (do not leave it in the repo), then `git log --since=<date>` and diff `layer/` against `docd/`.
 
-Deliberately not ported: i18n, the AI assistant, `nuxt-agent-discovery`, `nuxt-schema-org`, `@nuxtjs/sitemap`, FTS5 search, and Docus's Nuxt UI variant-scoping fixes (docd does not use Nuxt UI variant config). Docd keeps its own `markdown-rewrite.ts`, `skills.ts` and sitemap route instead. Docus enables `ogImage.zeroRuntime`; docd does not.
+Last synced with Docus `6c32364a` (v5.15.1, 2026-11-25). Start the next `git log --since` there.
+
+Deliberately not ported: i18n, the AI assistant, `nuxt-agent-discovery`, `nuxt-schema-org`, `@nuxtjs/sitemap`, FTS5 search, and Docus's Nuxt UI variant-scoping fixes (docd does not use Nuxt UI variant config). Docd keeps its own `markdown-rewrite.ts`, `skills.ts` and sitemap route instead. Docus enables `ogImage.zeroRuntime`; docd does not. Because of that, server deployments need `NUXT_APP_SECRET` (32+ chars) to sign OG image URLs (nuxt-og-image v7). Without it pages render but OG requests return 500. `nuxt generate` does not need it. The remaining `NUXT_B1024` failure in `nuxt generate` for this repo's docs comes from example links in `4.prose/callout.md` and `card.md`. It existed before the v7 bump.
