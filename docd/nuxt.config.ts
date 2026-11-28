@@ -99,4 +99,11 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  nitro: {
+    externals: {
+      // `@nuxtjs/mdc` inlines `yaml`, so Nitro bundles a second copy next to the one `remark-mdc` loads.
+      // TODO: remove with the Nuxt Content v4 integration.
+      external: ["yaml"],
+    },
+  },
 });
