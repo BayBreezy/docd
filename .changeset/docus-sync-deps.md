@@ -10,3 +10,6 @@ Update dependencies and port recent Docus changes.
 - Hydrate the page footer only when it scrolls into view, and the page header links when the browser is idle.
 - Mark `yaml` as external in the server build so Nitro does not bundle a second copy.
 - Remove the legacy `nuxt.schema.ts`. Nuxt Studio 1.x never read it. App config types now come from the `AppConfigInput` and `CustomAppConfig` augmentations in the layer's `app.config.ts`.
+- Fix the built-in MCP tools (`list-pages`, `get-page`), which failed with "Nitro request context is not available": the layer now enables `nitro.experimental.asyncContext`. `list-pages` no longer lists `.navigation` folder files.
+- Fix type checking in consuming apps installed with bun or pnpm: collection types such as `DocsCollectionItem` now resolve in layer files, and the layer type-checks without errors.
+- Point the clickable callout example at `/` so `nuxt generate` no longer fails on a missing `/docs` page.
