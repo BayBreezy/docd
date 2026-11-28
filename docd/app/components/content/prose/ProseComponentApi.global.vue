@@ -30,8 +30,7 @@
   </div>
 
   <p v-else class="not-prose text-sm text-muted-foreground">
-    No component metadata was found for <code>{{ path }}</code
-    >.
+    No component metadata was found for <code>{{ path }}</code>.
   </p>
 </template>
 

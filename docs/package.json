@@ -11,14 +11,14 @@
   },
   "dependencies": {
     "@baybreezy/docd": "workspace:*",
-    "@iconify-json/lucide": "^1.2.146",
-    "@iconify-json/material-icon-theme": "^1.2.72",
-    "@iconify-json/simple-icons": "^1.2.100",
-    "@takumi-rs/core": "^2.17.0",
-    "nuxt-studio": "1.8.0"
+    "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/material-icon-theme": "^1.2.77",
+    "@iconify-json/simple-icons": "^1.2.104",
+    "@takumi-rs/core": "^2.22.1",
+    "nuxt-studio": "1.8.2"
   },
   "devDependencies": {
-    "nuxt": "^4.6.2",
+    "nuxt": "^4.7.0",
     "typescript": "6.0.3",
     "vue": "latest",
     "vue-router": "latest"
