@@ -15,7 +15,8 @@
     >
       <PageHeader />
       <ContentRenderer :value="page" />
-      <PageFooter />
+      <!-- Prev/next links sit below the content, so hydrate them only once scrolled into view -->
+      <LazyPageFooter hydrate-on-visible />
     </div>
     <PageToc />
   </div>

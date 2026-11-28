@@ -25,7 +25,7 @@
       <div class="w-full grow">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <h1 class="text-4xl leading-none font-bold">{{ page?.title }}</h1>
-          <PageHeaderLinks />
+          <LazyPageHeaderLinks hydrate-on-idle />
         </div>
         <p v-if="page?.description" class="mt-2 mb-4 text-lg text-muted-foreground">
           {{ page?.description }}
