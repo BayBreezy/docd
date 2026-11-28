@@ -1,5 +1,7 @@
 import { resolve as resolvePath } from "node:path";
 
+// Brings in the `content:file:*` hook types that @nuxt/content adds to NuxtHooks
+import type {} from "@nuxt/content";
 import { addTemplate, createResolver, defineNuxtModule, logger, updateTemplates } from "@nuxt/kit";
 
 import {
@@ -90,7 +92,7 @@ export default defineNuxtModule({
 
       const componentApi = projectComponentApiConfig(event.content);
 
-      if (!componentApi || componentApi === false) {
+      if (!componentApi) {
         return;
       }
 

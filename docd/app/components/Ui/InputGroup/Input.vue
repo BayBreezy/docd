@@ -11,7 +11,7 @@
 <script lang="ts">
   import { normalizeClass } from "vue";
 
-  import type { InputProps } from "@/components/Ui/Input.vue";
+  import type { InputProps } from "../Input.vue";
 
   const inputGroupInputStyles = tv({
     base: "flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent",

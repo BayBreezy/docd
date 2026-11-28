@@ -32,7 +32,7 @@
     /**
      * Props to pass to NuxtLink when anchor links are enabled
      */
-    linkProps?: NuxtLinkProps;
+    linkProps?: Omit<NuxtLinkProps, "custom">;
     /**
      * Additional classes for the parent element
      */

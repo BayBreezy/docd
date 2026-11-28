@@ -142,7 +142,7 @@ function buildComponentApiBlocksSource(
   const hasGroupHeading = heading !== false;
   const groupHeading =
     heading ||
-    (items.length === 1 ? `${componentLabelFromPath(items[0].path)} API` : "Component API");
+    (items.length === 1 ? `${componentLabelFromPath(items[0]!.path)} API` : "Component API");
   const needsItemHeadings = items.length > 1;
 
   if (hasGroupHeading) {
@@ -190,7 +190,7 @@ function buildComponentApiMinimarkAppend(
   const hasGroupHeading = heading !== false;
   const groupHeading =
     heading ||
-    (items.length === 1 ? `${componentLabelFromPath(items[0].path)} API` : "Component API");
+    (items.length === 1 ? `${componentLabelFromPath(items[0]!.path)} API` : "Component API");
   const needsItemHeadings = items.length > 1;
   const idCounts = new Map<string, number>();
   let parentLink: TransformerTocLink | undefined;
@@ -275,24 +275,19 @@ export function warnForMissingComponentPaths(
   }
 }
 
-export async function appendComponentApiBlocks(
-  file: ComponentApiTransformerContent,
+/** Returns the same content object type it was given, with the component API blocks appended. */
+export async function appendComponentApiBlocks<T extends ComponentApiTransformerContent>(
+  file: T,
   items: NormalizedComponentApiItem[],
   heading?: string | false
-) {
+): Promise<T> {
   if (!file.body || !items.length) {
     return file;
   }
 
   const config = normalizeComponentApiConfig(file.componentApi);
   const resolvedHeading =
-    heading === false
-      ? false
-      : (heading ?? (config && config !== false ? config.heading : undefined));
-  const source = buildComponentApiBlocksSource(items, resolvedHeading);
-  const parsed = await parseMarkdown(source);
-  const parsedTocLinks = parsed.body.toc?.links as TransformerTocLink[] | undefined;
-
+    heading === false ? false : (heading ?? (config ? config.heading : undefined));
   if (file.body.type === "minimark" && Array.isArray(file.body.value)) {
     if (hasExistingComponentApiMinimarkNode(file.body.value)) {
       return file;
@@ -314,7 +309,7 @@ export async function appendComponentApiBlocks(
         },
         links
       ),
-    };
+    } as T;
   }
 
   if (!Array.isArray(file.body.children)) {
@@ -325,6 +320,9 @@ export async function appendComponentApiBlocks(
     return file;
   }
 
+  // Only the children (non-minimark) body needs the blocks parsed from markdown
+  const parsed = await parseMarkdown(buildComponentApiBlocksSource(items, resolvedHeading));
+  const parsedTocLinks = parsed.toc?.links as TransformerTocLink[] | undefined;
   const children = [...file.body.children];
   const parsedChildren = Array.isArray(parsed.body.children)
     ? (parsed.body.children as TransformerBodyNode[])
@@ -343,5 +341,5 @@ export async function appendComponentApiBlocks(
       },
       parsedTocLinks
     ),
-  };
+  } as T;
 }

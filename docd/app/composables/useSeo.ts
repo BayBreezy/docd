@@ -113,7 +113,7 @@ export function useSeo(options: UseSeoOptions) {
   // Set canonical link
   useHead({
     link: computed(() => {
-      const links: Array<{ rel: string; href?: string; hreflang?: string }> = [];
+      const links: Array<{ rel: "canonical"; href: string } | { rel: "icon"; href: string }> = [];
 
       // Canonical URL
       if (canonicalUrl.value) {
@@ -158,7 +158,7 @@ export function useSeo(options: UseSeoOptions) {
   useHead({
     htmlAttrs: { lang },
     script: computed(() => {
-      const scripts: Array<{ type: string; innerHTML: string }> = [];
+      const scripts: Array<{ type: "application/ld+json"; innerHTML: string }> = [];
 
       if (!baseUrl.value || !title.value) return scripts;
 

@@ -9,7 +9,7 @@
       :external="link.external"
       class="flex items-center gap-2 text-muted-foreground transition-all hover:text-foreground"
     >
-      <Icon :name="link.icon" />
+      <Icon :name="link.icon as string" />
       {{ link.label }}
     </NuxtLink>
   </nav>

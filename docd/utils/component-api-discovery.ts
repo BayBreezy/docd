@@ -126,7 +126,7 @@ export async function discoverProjectComponentApiPaths(options: {
     const frontmatter = readFrontmatter(file);
     const componentApi = normalizeComponentApiConfig(frontmatter?.componentApi);
 
-    if (!componentApi || componentApi === false || !componentApi.hasExplicitComponents) {
+    if (!componentApi || !componentApi.hasExplicitComponents) {
       continue;
     }
 

@@ -67,6 +67,14 @@ interface RawExposedMeta {
   schema?: RawProseComponentSchema;
 }
 
+/** The parts of a `nuxt-component-meta` result this module reads. */
+interface RawComponentMeta {
+  props?: RawPropertyMeta[];
+  slots?: RawSlotMeta[];
+  events?: RawEventMeta[];
+  exposed?: RawExposedMeta[];
+}
+
 export interface ProseComponentMetaProp extends BaseProseComponentMetaItem {
   default?: string;
   required: boolean;
@@ -172,7 +180,7 @@ function normalizeExposed(exposed: RawExposedMeta): ProseComponentMetaExposed {
 
 interface WorkerResult {
   manifestPath: string;
-  raw: Record<string, unknown[]> | null;
+  raw: RawComponentMeta | null;
   ok: boolean;
   error?: string;
 }
@@ -222,7 +230,7 @@ async function runInWorkers(
           rootDir: opts.rootDir,
           cache: opts.cache,
           cacheDir: opts.cacheDir,
-        }) as Record<string, unknown[]>;
+        }) as unknown as RawComponentMeta;
         return { manifestPath, raw, ok: true };
       } catch (err) {
         return { manifestPath, raw: null, ok: false, error: String(err) };

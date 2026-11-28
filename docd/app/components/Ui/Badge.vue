@@ -42,8 +42,9 @@
   import type { HTMLAttributes } from "vue";
 
   import type { NuxtLinkProps } from "#app/components";
-  import { badgeColorClasses } from "~/utils/badge-colors";
-  import type { BadgeColor } from "~/utils/badge-colors";
+
+  import { badgeColorClasses } from "../../utils/badge-colors";
+  import type { BadgeColor } from "../../utils/badge-colors";
 </script>
 
 <script lang="ts" setup>

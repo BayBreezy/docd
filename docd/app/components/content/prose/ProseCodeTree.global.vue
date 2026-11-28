@@ -65,7 +65,7 @@
         <TreeRoot
           v-model="selectedItem"
           :items="treeItems"
-          :get-key="(item) => item.path"
+          :get-key="(item: TreeItem) => item.path"
           :default-expanded="expandedPaths"
         >
           <ul class="space-y-1" role="tree">

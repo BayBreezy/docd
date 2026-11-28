@@ -79,8 +79,8 @@
   function resetTransitionState() {
     isTransitioning = false;
     delete document.documentElement.dataset.themeVt;
-    vtDuration.value = null;
-    vtClipFrom.value = null;
+    vtDuration.value = undefined;
+    vtClipFrom.value = undefined;
     cancelAnimation();
   }
 
@@ -88,8 +88,8 @@
     cancelAnimation();
     if (document.documentElement.dataset.themeVt !== "active") return;
     delete document.documentElement.dataset.themeVt;
-    vtDuration.value = null;
-    vtClipFrom.value = null;
+    vtDuration.value = undefined;
+    vtClipFrom.value = undefined;
   });
 
   function polygonCollapsed(point: string, vertexCount: number): string {

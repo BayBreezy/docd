@@ -37,8 +37,8 @@
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
-  import { badgeColorClasses } from "~/utils/badge-colors";
-  import type { BadgeColor } from "~/utils/badge-colors";
+  import { badgeColorClasses } from "../../utils/badge-colors";
+  import type { BadgeColor } from "../../utils/badge-colors";
 
   export type BadgeGroupSize = "md" | "lg";
   export type BadgeGroupColor = BadgeColor;

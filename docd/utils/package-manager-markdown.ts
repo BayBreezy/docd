@@ -63,7 +63,7 @@ function parseProps(source = "") {
 
   for (const attribute of attributes) {
     const [rawName, ...rawValueParts] = attribute.split("=");
-    const name = normalizePropName(rawName);
+    const name = normalizePropName(rawName ?? "");
     const rawValue = rawValueParts.join("=");
 
     if (!rawValue) {
@@ -156,7 +156,7 @@ function indentBlock(block: string, indent: string) {
 
 function nextNonEmptyLineIndex(lines: string[], start: number) {
   for (let index = start; index < lines.length; index += 1) {
-    if (lines[index].trim()) {
+    if (lines[index]?.trim()) {
       return index;
     }
   }
@@ -170,7 +170,7 @@ export function rewritePackageManagerMarkdown(markdown: string) {
   let changed = false;
 
   for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index];
+    const line = lines[index] ?? "";
 
     if (skipLines.has(index)) {
       changed = true;
@@ -216,7 +216,7 @@ export function rewritePackageManagerMarkdown(markdown: string) {
     if (marker.length > 1) {
       const closeIndex = nextNonEmptyLineIndex(lines, index + 1);
 
-      if (closeIndex !== undefined && lines[closeIndex].trim() === marker) {
+      if (closeIndex !== undefined && lines[closeIndex]?.trim() === marker) {
         skipLines.add(closeIndex);
       }
     }

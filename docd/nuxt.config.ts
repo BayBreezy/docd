@@ -71,7 +71,9 @@ export default defineNuxtConfig({
       markdown: {
         toc: { depth: 4, searchDepth: 4 },
         highlight: { langs },
-        __docdPackageManagerTransform: 2,
+        // Cache marker: bump it to invalidate parsed pages when the package manager rewrite changes.
+        // Spread so it is not checked against the markdown options type.
+        ...({ __docdPackageManagerTransform: 2 } as object),
       },
     },
     experimental: { sqliteConnector: "native" },

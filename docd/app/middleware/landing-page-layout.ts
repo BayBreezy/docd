@@ -3,5 +3,6 @@ export default defineNuxtRouteMiddleware(async (to) => {
     layout?: string;
   } | null;
 
-  setPageLayout(page?.layout || "default");
+  // Frontmatter `layout` is a plain string, so it is not checked against the known layouts
+  setPageLayout((page?.layout || "default") as Parameters<typeof setPageLayout>[0]);
 });
