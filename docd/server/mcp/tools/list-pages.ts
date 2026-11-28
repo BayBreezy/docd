@@ -1,4 +1,3 @@
-import type { Collections } from "@nuxt/content";
 import { queryCollection } from "@nuxt/content/server";
 import { z } from "zod";
 
@@ -42,7 +41,9 @@ OUTPUT: Returns a structured list with:
     const siteUrl = getRequestURL(event).origin || inferSiteURL();
 
     try {
-      const pages = await queryCollection(event, "docs" as keyof Collections)
+      const pages = await queryCollection(event, "docs")
+        // Skip the `.navigation` files that only hold folder titles and icons
+        .where("path", "NOT LIKE", "%/.navigation")
         .select("title", "path", "description")
         .all();
 

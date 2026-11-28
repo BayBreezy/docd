@@ -108,6 +108,10 @@ export default defineNuxtConfig({
     hoist: ["@nuxt/content"],
   },
   nitro: {
+    experimental: {
+      // The MCP tools call `useEvent()` to query content on the server, which needs async context
+      asyncContext: true,
+    },
     externals: {
       // `@nuxtjs/mdc` inlines `yaml`, so Nitro bundles a second copy next to the one `remark-mdc` loads.
       // TODO: remove with the Nuxt Content v4 integration.
