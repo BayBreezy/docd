@@ -6,7 +6,7 @@ links:
     href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/prose/ProseCallout.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-28
+modifiedAt: 2026-11-28
 ---
 
 ## Usage
@@ -333,7 +333,7 @@ Make callouts clickable by adding a `url` prop
 
 :::prose-show-case{prose}
 
-  ::prose-callout{variant="info" title="Documentation" url="/components/accordion" description="Click to view the complete documentation."}
+  ::prose-callout{variant="info" title="Documentation" url="/prose/collapsible" description="Click to view the complete documentation."}
   ::
 
   ::prose-callout{variant="tip" title="Learn More" url="https://example.com" target="\_blank" description="Visit our website for tutorials and guides."}
@@ -342,7 +342,7 @@ Make callouts clickable by adding a `url` prop
 #code
 
 ```mdc
-::prose-callout{variant="info" title="Documentation" url="/components/accordion" description="Click to view the complete documentation."}
+::prose-callout{variant="info" title="Documentation" url="/prose/collapsible" description="Click to view the complete documentation."}
 ::
 
 ::prose-callout{variant="tip" title="Learn More" url="https://example.com" target="\_blank" description="Visit our website for tutorials and guides."}
@@ -375,7 +375,7 @@ Callouts support rich content including lists, code, and formatting
   - Use TypeScript for better type safety
   - Document your code with JSDoc comments
 
-  For more details, check the [style guide](/docs/style-guide).
+  For more details, check the [style guide](/essentials/markdown-syntax).
   ::
 
 #code
@@ -399,7 +399,7 @@ Here are some recommendations:
 - Use TypeScript for better type safety
 - Document your code with JSDoc comments
 
-For more details, check the [style guide](/docs/style-guide).
+For more details, check the [style guide](/essentials/markdown-syntax).
 ::
 ```
 
@@ -488,7 +488,7 @@ You can also use the Callout component in your Vue files:
         variant="info"
         title="Learn More"
         description="Click this callout to navigate to the documentation."
-        url="/docs"
+        url="/"
       />
     </div>
 

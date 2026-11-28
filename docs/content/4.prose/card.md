@@ -6,7 +6,7 @@ links:
     href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/prose/ProseCard.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-24
+modifiedAt: 2026-11-28
 ---
 
 ## Overview
@@ -173,7 +173,7 @@ Add additional content at the bottom of the card using the footer slot:
   ::prose-card{icon="lucide:layout-dashboard" title="Dashboard Example" description="View a fully functional dashboard with charts, tables, and interactive components."}
 
   #footer
-  [View Example →](/examples/dashboard){.text-sm}
+  [View Example →](/concepts/customization){.text-sm}
   ::
 
 #code
@@ -182,7 +182,7 @@ Add additional content at the bottom of the card using the footer slot:
 ::prose-card{icon="lucide:layout-dashboard" title="Dashboard Example" description="View a fully functional dashboard with charts, tables, and interactive components."}
 
 #footer
-[View Example →](/examples/dashboard){.text-sm}
+[View Example →](/concepts/customization){.text-sm}
 ::
 ```
 
@@ -196,22 +196,22 @@ Display multiple cards in a responsive grid layout:
 
 <div class="grid gap-4 sm:grid-cols-2">
 
-  ::prose-card{to="/components" icon="lucide:zap" title="Fast Performance" description="Optimized for speed with lazy loading and tree-shaking support."}
+  ::prose-card{to="/getting-started/introduction" icon="lucide:zap" title="Fast Performance" description="Optimized for speed with lazy loading and tree-shaking support."}
   ::
 
-  ::prose-card{to="/components" icon="lucide:shield-check" title="Type Safe" description="Full TypeScript support with comprehensive type definitions."}
+  ::prose-card{to="/getting-started/introduction" icon="lucide:shield-check" title="Type Safe" description="Full TypeScript support with comprehensive type definitions."}
   ::
 
-  ::prose-card{to="/components" icon="lucide:palette" title="Themeable" description="Customizable with Tailwind CSS and CSS variables."}
+  ::prose-card{to="/getting-started/introduction" icon="lucide:palette" title="Themeable" description="Customizable with Tailwind CSS and CSS variables."}
   ::
 
-  ::prose-card{to="/components" icon="lucide:accessibility" title="Accessible" description="WCAG compliant with proper ARIA attributes and keyboard navigation."}
+  ::prose-card{to="/getting-started/introduction" icon="lucide:accessibility" title="Accessible" description="WCAG compliant with proper ARIA attributes and keyboard navigation."}
   ::
 
-  ::prose-card{to="/components" icon="lucide:package" title="Modular" description="Import only what you need with tree-shakeable components."}
+  ::prose-card{to="/getting-started/introduction" icon="lucide:package" title="Modular" description="Import only what you need with tree-shakeable components."}
   ::
 
-  ::prose-card{to="/components" icon="lucide:book-open" title="Well Documented" description="Comprehensive guides with live examples and best practices."}
+  ::prose-card{to="/getting-started/introduction" icon="lucide:book-open" title="Well Documented" description="Comprehensive guides with live examples and best practices."}
   ::
 
 </div>
@@ -221,22 +221,22 @@ Display multiple cards in a responsive grid layout:
 ```mdc
 <div class="grid gap-4 sm:grid-cols-2">
 
-::prose-card{to="/components" icon="lucide:zap" title="Fast Performance" description="Optimized for speed with lazy loading and tree-shaking support."}
+::prose-card{to="/getting-started/introduction" icon="lucide:zap" title="Fast Performance" description="Optimized for speed with lazy loading and tree-shaking support."}
 ::
 
-::prose-card{to="/components" icon="lucide:shield-check" title="Type Safe" description="Full TypeScript support with comprehensive type definitions."}
+::prose-card{to="/getting-started/introduction" icon="lucide:shield-check" title="Type Safe" description="Full TypeScript support with comprehensive type definitions."}
 ::
 
-::prose-card{to="/components" icon="lucide:palette" title="Themeable" description="Customizable with Tailwind CSS and CSS variables."}
+::prose-card{to="/getting-started/introduction" icon="lucide:palette" title="Themeable" description="Customizable with Tailwind CSS and CSS variables."}
 ::
 
-::prose-card{to="/components" icon="lucide:accessibility" title="Accessible" description="WCAG compliant with proper ARIA attributes and keyboard navigation."}
+::prose-card{to="/getting-started/introduction" icon="lucide:accessibility" title="Accessible" description="WCAG compliant with proper ARIA attributes and keyboard navigation."}
 ::
 
-::prose-card{to="/components" icon="lucide:package" title="Modular" description="Import only what you need with tree-shakeable components."}
+::prose-card{to="/getting-started/introduction" icon="lucide:package" title="Modular" description="Import only what you need with tree-shakeable components."}
 ::
 
-::prose-card{to="/components" icon="lucide:book-open" title="Well Documented" description="Comprehensive guides with live examples and best practices."}
+::prose-card{to="/getting-started/introduction" icon="lucide:book-open" title="Well Documented" description="Comprehensive guides with live examples and best practices."}
 ::
 
 </div>
@@ -261,7 +261,7 @@ Highlight key features with rich content:
   - Statistics cards
   - Activity feeds
 
-  [View Examples →](/examples/dashboard)
+  [View Examples →](/concepts/customization)
 
   #title
 
@@ -278,7 +278,7 @@ Highlight key features with rich content:
   - Date pickers
   - Multi-select
 
-  [View Components →](/components/form)
+  [View Components →](/prose/field)
 
   #title
 
@@ -302,7 +302,7 @@ Pre-built dashboard components for quick prototyping:
 - Statistics cards
 - Activity feeds
 
-[View Examples →](/examples/dashboard)
+[View Examples →](/concepts/customization)
 
 #title
 
@@ -319,7 +319,7 @@ Everything you need for complex forms:
 - Date pickers
 - Multi-select
 
-[View Components →](/components/form)
+[View Components →](/prose/field)
 
 #title
 

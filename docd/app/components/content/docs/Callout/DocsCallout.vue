@@ -68,7 +68,7 @@
         variant="info"
         title="Learn More"
         description="Click this callout to navigate to the documentation."
-        url="/docs"
+        url="/"
       />
     </div>
 
