@@ -28,6 +28,10 @@ updates:
         patterns:
           - "oxlint*"
           - "oxfmt"
+    ignore:
+      # vue-tsc (bun run typecheck) needs the TypeScript 6 API. TypeScript 7 is the Go port.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   # docd layer package
   - package-ecosystem: npm
@@ -53,6 +57,10 @@ updates:
       vueuse:
         patterns:
           - "@vueuse/*"
+    ignore:
+      # vue-tsc (bun run typecheck) needs the TypeScript 6 API. TypeScript 7 is the Go port.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   # create-docd scaffolder
   - package-ecosystem: npm
