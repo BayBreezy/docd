@@ -4,17 +4,27 @@
 
 ### Minor Changes
 
-- b7ae6c6: Update dependencies and port recent Docus changes.
+- b7ae6c6: **Action needed for server deployments**
   
-  - Upgrade `nuxt-og-image` to v7. Server deployments now need a `NUXT_APP_SECRET` environment variable (at least 32 characters, generate one with `npx nuxt-og-image generate-secret`) to sign OG image URLs. Without it, pages still render but OG image requests return 500. Static sites built with `nuxt generate` are not affected.
-  - Upgrade `nuxt-llms` to 0.3, `tailwind-variants` to v4, `@nuxt/content` to 3.17, Nuxt to 4.7 and other dependencies.
-  - Hydrate the page footer only when it scrolls into view, and the page header links when the browser is idle.
-  - Mark `yaml` as external in the server build so Nitro does not bundle a second copy.
-  - Remove the legacy `nuxt.schema.ts`. Nuxt Studio 1.x never read it. App config types now come from the `AppConfigInput` and `CustomAppConfig` augmentations in the layer's `app.config.ts`.
-  - Fix the built-in MCP tools (`list-pages`, `get-page`), which failed with "Nitro request context is not available": the layer now enables `nitro.experimental.asyncContext`. `list-pages` no longer lists `.navigation` folder files.
-  - Fix type checking in consuming apps installed with bun or pnpm: collection types such as `DocsCollectionItem` now resolve in layer files, and the layer type-checks without errors.
-  - Point the clickable callout example at `/` so `nuxt generate` no longer fails on a missing `/docs` page.
-  - Fix `seo.titleTemplate: ""` removing the `<title>` tag. An empty template now falls back to `%s - <site name>` as documented. Use `"%s"` for page titles without a suffix.
+  - OG images are now rendered by `nuxt-og-image` v7, which signs image URLs. Set a `NUXT_APP_SECRET` environment variable of at least 32 characters on your host (generate one with `npx nuxt-og-image generate-secret`). Without it, pages still render but every OG image request returns `500`. Static sites built with `nuxt generate` render their images at build time and do not need the secret.
+  - `nuxt-og-image` v7 requires Nuxt 4.6.1 or later and Node.js 22 or later. The starter now uses `nuxt` `^4.7.0`.
+  
+  **Changes**
+  
+  - The page footer (previous/next links) hydrates when it scrolls into view, and the page header links ("Copy page") when the browser is idle, so less JavaScript runs on first load. Ported from Docus.
+  - `yaml` is kept external in the server build, so Nitro no longer bundles a second copy. Ported from Docus.
+  - The legacy `nuxt.schema.ts` is removed. Nuxt Studio 1.x never read it, and the next major Nuxt Content release cannot load it. App config types now come from the `AppConfigInput` and `CustomAppConfig` augmentations in the layer's `app.config.ts`, so `useAppConfig()` stays fully typed.
+  
+  **Fixes**
+  
+  - The built-in MCP tools (`list-pages`, `get-page`) failed on every call with "Nitro request context is not available". The layer now enables `nitro.experimental.asyncContext`, which they need. `list-pages` also no longer lists `.navigation` folder files as pages.
+  - `seo.titleTemplate: ""` removed the `<title>` tag from every page. An empty template now falls back to `%s - <site name>`, as documented. Use `"%s"` to show page titles without a suffix.
+  - Type checking in apps installed with bun or pnpm: collection types such as `DocsCollectionItem` now resolve in layer files, and the layer type-checks without errors.
+  - The clickable callout example linked to a `/docs` page that does not exist, which made `nuxt generate` fail. It now links to `/`.
+  
+  **Dependencies**
+  
+  - Nuxt 4.7, `nuxt-og-image` 7, `nuxt-llms` 0.3, `tailwind-variants` 4, `@nuxt/content` 3.17, `@nuxt/image` 2.2, `@nuxtjs/mdc` 0.23.4, `@nuxtjs/robots` 7.1, `reka-ui` 2.12, `shiki` 4.6, `mermaid` 12.4, `motion-v` 2.13, `@takumi-rs/core` 2.22, Tailwind CSS 4.3.5 and other minor updates.
 
 ## 0.4.2
 
