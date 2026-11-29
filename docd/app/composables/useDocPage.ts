@@ -13,14 +13,21 @@ export const useSearchModal = () => useState("docSearchModal", () => false);
  * The landing collection only holds the home page, so it always loads `/` and never follows the
  * route. Otherwise a component that stays mounted while you navigate (like the search dialog)
  * would refresh the shared `landing` entry with another page's path and store `null` in it.
+ *
+ * When the app has its own `pages/index.vue`, the landing collection does not exist, so `/` has
+ * no content page and querying it would fail with a 404.
  */
 export const useDocPageData = <T = DocPageItem>(collection: "docs" | "landing") => {
   const route = useRoute();
   const isLanding = collection === "landing";
+  const hasCollection = !isLanding || useRuntimeConfig().public.docd?.landingCollection !== false;
 
   return useAsyncData<T | null>(
     docPageKey(collection, route.path),
-    () => fetchDocPage(collection, isLanding ? "/" : route.path) as Promise<T | null>,
+    () =>
+      hasCollection
+        ? (fetchDocPage(collection, isLanding ? "/" : route.path) as Promise<T | null>)
+        : Promise.resolve(null),
     { watch: isLanding ? [] : [() => route.path], getCachedData: getSharedCachedData }
   );
 };
