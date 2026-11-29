@@ -1,5 +1,13 @@
 # create-docd
 
+## 0.0.11
+
+### Patch Changes
+
+- b7ae6c6: Update dependencies (`@clack/prompts` 1.9, `@nuxt/cli` 4.1).
+  
+  The starter it downloads now requires `nuxt` `^4.7.0` (needed by Docd 0.5's OG images) and its README lists the environment variables to set when deploying (`NUXT_SITE_URL` and `NUXT_APP_SECRET`).
+
 ## 0.0.10
 
 ### Patch Changes
