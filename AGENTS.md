@@ -65,7 +65,7 @@ Module order in `docd/nuxt.config.ts` is load-bearing.
 - `site.url` resolution: `site.url` in `nuxt.config.ts`, then env vars (`NUXT_SITE_URL`, Vercel/Netlify/Cloudflare vars) via `resolveSiteURL` in `docd/utils/meta.ts`. `inferSiteURL` keeps an explicit `http://`.
 - `nuxt-llms` disables `/llms.txt` completely without a domain, so `config.ts` falls back to `http://localhost:3000`. Do not remove that fallback.
 - Production builds warn when no site URL is set. Keep that warning if you touch `config.ts`.
-- `appConfig.seo` (`titleTemplate`, `title`, `description`) is applied in `app.vue` and `error.vue` with `useSeoMeta` getters. Pages override title/description from frontmatter. Its types live in `docd/app/app.config.ts` (`AppConfigInput` for input, `CustomAppConfig` for `useAppConfig()`). There is no `nuxt.schema.ts`: nuxt-studio 1.x never read it, and Content v4 drops `@nuxt/content/preview`.
+- `appConfig.seo` (`titleTemplate`, `title`, `description`) is applied in `app.vue` and `error.vue` with `useSeoMeta`. `titleTemplate` goes through `useSiteTitleTemplate()` (a computed string): unhead calls a `titleTemplate` *function* with the page title as the template itself, so a getter returning `undefined` removed the `<title>` tag. The other keys can be getters. Pages override title/description from frontmatter. Its types live in `docd/app/app.config.ts` (`AppConfigInput` for input, `CustomAppConfig` for `useAppConfig()`). There is no `nuxt.schema.ts`: nuxt-studio 1.x never read it, and Content v4 drops `@nuxt/content/preview`.
 - The sitemap is a custom route (`server/routes/sitemap.xml.ts`), not `@nuxtjs/sitemap`. Unknown frontmatter keys live under `page.meta`, so `sitemap: false` is read from `page.meta.sitemap`.
 - OG helpers (`app/utils/og.ts`) intentionally do not strip dots or commas: `nuxt-og-image` >= 6.10.3 handles them.
 - The MCP tools in `server/mcp/tools/` call `useEvent()`, which needs `nitro.experimental.asyncContext: true` (set in `docd/nuxt.config.ts`). Without it every tool call returns `Nitro request context is not available`.
@@ -235,7 +235,7 @@ This does not rely on Nuxt Content transformers.
   - `docs/.data/docd/prose-component-meta.json`
   - `docs/.data/content/contents.sqlite`
 - When checking whether component API injection worked, inspect stored parsed content or ToC entries in `contents.sqlite`.
-- There is no typecheck script. After `bun run lint:prepare`, run `vue-tsc --noEmit -p docs/.nuxt/tsconfig.<app|server|node|shared>.json` (TypeScript 6, vue-tsc from a scratch install). All four were at 0 errors on 2026-11-28; keep them there.
+- `bun run typecheck` prepares the workspaces and runs `vue-tsc` on all four generated tsconfigs (`app`, `server`, `shared`, `node`). CI runs it too. Keep it at 0 errors.
 - `nuxt generate` fails (`NUXT_B1024`) on any internal link to a missing page, including links inside prose examples. Example links in layer components must point at routes every consuming app has (`/`).
 
 ### Verifying Behavior Properly

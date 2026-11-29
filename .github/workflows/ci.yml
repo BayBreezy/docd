@@ -35,6 +35,9 @@ jobs:
       - name: Check formatting
         run: bunx oxfmt --check
 
+      - name: Type check
+        run: node ./scripts/typecheck.mjs
+
   build:
     name: Build docs
     runs-on: ubuntu-latest

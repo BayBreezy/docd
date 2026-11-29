@@ -27,7 +27,8 @@
     "lint:prepare": "node ./scripts/prepare-nuxt-workspaces.mjs",
     "prepare": "husky",
     "preview": "bun run docs:preview",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "typecheck": "bun run lint:prepare && node ./scripts/typecheck.mjs"
   },
   "devDependencies": {
     "@antfu/ni": "^30.6.0",
@@ -46,7 +47,8 @@
     "oxlint-tsgolint": "^7.0.2009",
     "tsx": "^4.23.15",
     "typescript": "6.0.3",
-    "vue": "latest"
+    "vue": "latest",
+    "vue-tsc": "^3.3.14"
   },
   "overrides": {
     "mdast-util-to-markdown": "2.1.2"
