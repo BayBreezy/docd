@@ -51,7 +51,7 @@ export default defineNuxtModule({
 
     nuxt.options.app.head = defu(nuxt.options.app.head ?? {}, {
       title: siteName,
-      titleTemplate: `%s - ${siteName}`,
+      titleTemplate: siteName ? `%s - ${siteName}` : "%s",
     }) as typeof nuxt.options.app.head;
 
     nuxt.options.site = defu(nuxt.options.site ?? {}, {
@@ -80,7 +80,7 @@ export default defineNuxtModule({
     });
 
     nuxt.options.appConfig.seo = defu(nuxt.options.appConfig.seo ?? {}, {
-      titleTemplate: `%s - ${siteName}`,
+      titleTemplate: siteName ? `%s - ${siteName}` : "%s",
       title: siteName,
       description: meta.description || "",
     });

@@ -33,6 +33,21 @@ export function findPageBreadcrumbs(
   return undefined;
 }
 
+/**
+ * The site-wide title template from `appConfig.seo.titleTemplate`. An empty value falls back to
+ * `%s - <site name>` (or just `%s` without a site name), so pages always keep a title.
+ *
+ * Returned as a computed string on purpose: unhead calls a `titleTemplate` *function* with the
+ * page title and uses its result as the template, so a getter returning `undefined` would drop
+ * the `<title>` tag entirely.
+ */
+export function useSiteTitleTemplate() {
+  const appConfig = useAppConfig();
+  const site = useSiteConfig();
+
+  return computed(() => appConfig.seo?.titleTemplate || (site.name ? `%s - ${site.name}` : "%s"));
+}
+
 export interface UseSeoOptions {
   /**
    * Page title

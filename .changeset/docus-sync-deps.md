@@ -13,3 +13,4 @@ Update dependencies and port recent Docus changes.
 - Fix the built-in MCP tools (`list-pages`, `get-page`), which failed with "Nitro request context is not available": the layer now enables `nitro.experimental.asyncContext`. `list-pages` no longer lists `.navigation` folder files.
 - Fix type checking in consuming apps installed with bun or pnpm: collection types such as `DocsCollectionItem` now resolve in layer files, and the layer type-checks without errors.
 - Point the clickable callout example at `/` so `nuxt generate` no longer fails on a missing `/docs` page.
+- Fix `seo.titleTemplate: ""` removing the `<title>` tag. An empty template now falls back to `%s - <site name>` as documented. Use `"%s"` for page titles without a suffix.

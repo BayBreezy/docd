@@ -26,11 +26,8 @@
   );
 
   // The error page replaces `app.vue`, so apply the site-wide title template here too
-  const appConfig = useAppConfig();
   useSeoMeta({
-    // unhead calls a titleTemplate function with the title and uses what it returns as the
-    // template. Returning undefined keeps the existing behavior; the cast only fixes the type.
-    titleTemplate: () => (appConfig.seo?.titleTemplate || undefined) as string,
+    titleTemplate: useSiteTitleTemplate(),
     title: heading,
     description: message,
   });
