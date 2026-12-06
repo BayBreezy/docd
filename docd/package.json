@@ -29,7 +29,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@baybreezy/file-extension-icon": "^0.0.5",
+    "@baybreezy/file-extension-icon": "^0.0.7",
     "@iconify/utils": "^3.1.7",
     "@morev/vue-transitions": "^4.0.0",
     "@nuxt/content": "3.17.0",
