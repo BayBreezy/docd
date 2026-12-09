@@ -1,5 +1,11 @@
 # create-docd
 
+## 0.0.13
+
+### Patch Changes
+
+- 08f3fde: Fix `create-docd` failing to scaffold a project. `@nuxt/cli` 4.1.1 turned `init` into a stub that only prints "moved to create-nuxt" and exits, so 0.0.12 created nothing. The scaffolder now uses `create-nuxt` directly.
+
 ## 0.0.12
 
 ### Patch Changes
