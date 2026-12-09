@@ -32,6 +32,30 @@ export const useDocPageData = <T = DocPageItem>(collection: "docs" | "landing") 
   );
 };
 
+/**
+ * Loads the docs navigation tree. Components that stay mounted across navigation (the search
+ * dialog, the docs layout) only need this, so they call it instead of `useDocPage`. `useDocPage`
+ * also loads the current page under a key built from the route at setup time, and a component
+ * that outlives that route would keep refreshing the key with other routes' paths, such as `/`,
+ * and leave `null` in it for the page that owns the key.
+ *
+ * Every caller must keep the same key and options, which Nuxt requires for a shared key.
+ */
+export const useDocNavigation = () => {
+  const route = useRoute();
+
+  return useAsyncData(
+    () => `navigation_docs`,
+    () => queryCollectionNavigation("docs", ["label", "target"]),
+    {
+      watch: [() => route.path],
+      getCachedData: getSharedCachedData<ContentNavigationItem[]>,
+      transform: (data: ContentNavigationItem[]) =>
+        data.find((item) => item.path === "/docs")?.children || data,
+    }
+  );
+};
+
 export const useDocPage = async () => {
   const route = useRoute();
   const isLandingRoute = route.path === "/";
@@ -52,16 +76,7 @@ export const useDocPage = async () => {
       },
       { watch: [() => route.path], getCachedData: getSharedCachedData }
     ),
-    useAsyncData(
-      () => `navigation_docs`,
-      () => queryCollectionNavigation("docs", ["label", "target"]),
-      {
-        watch: [() => route.path],
-        getCachedData: getSharedCachedData<ContentNavigationItem[]>,
-        transform: (data: ContentNavigationItem[]) =>
-          data.find((item) => item.path === "/docs")?.children || data,
-      }
-    ),
+    useDocNavigation(),
   ]);
 
   /**

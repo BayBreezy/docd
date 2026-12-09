@@ -123,7 +123,7 @@
     { icon: "lucide:laptop", title: "System", value: "system" },
   ];
 
-  const { navigation } = await useDocPage();
+  const { data: navigation } = await useDocNavigation();
   const { data: searchSections } = useDocSearchSections();
   const searchModal = useSearchModal();
   const colorMode = useColorMode();
