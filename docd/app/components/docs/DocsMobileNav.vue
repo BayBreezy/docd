@@ -47,6 +47,6 @@
 
 <script lang="ts" setup>
   const open = defineModel<boolean>("open", { default: false });
-  const { navigation } = await useDocPage();
+  const { data: navigation } = await useDocNavigation();
   const { isDashed, github, hideThemeCustomizer, hideLightDarkToggle } = useDocd();
 </script>

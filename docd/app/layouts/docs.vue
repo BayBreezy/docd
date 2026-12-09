@@ -59,6 +59,6 @@
 </template>
 
 <script lang="ts" setup>
-  const { navigation } = await useDocPage();
+  const { data: navigation } = await useDocNavigation();
   const { isDashed, hasGithub, hideSearch, hideLightDarkToggle, hideThemeCustomizer } = useDocd();
 </script>
