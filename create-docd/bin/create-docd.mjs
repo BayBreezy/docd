@@ -30,7 +30,7 @@ async function main() {
   }
 
   try {
-    const { runCommand } = await import("@nuxt/cli");
+    const { runCommand } = await import("create-nuxt");
     await runCommand("init", [targetDir, "-t", "gh:BayBreezy/docd/.starters/default"]);
 
     outro(

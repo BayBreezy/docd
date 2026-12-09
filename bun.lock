@@ -33,7 +33,7 @@
       },
       "dependencies": {
         "@clack/prompts": "^1.9.0",
-        "@nuxt/cli": "^4.1.1",
+        "create-nuxt": "^4.1.1",
         "picocolors": "^1.1.1",
       },
     },
@@ -1190,6 +1190,8 @@
     "crc32-stream": ["crc32-stream@7.0.1", "", { "dependencies": { "crc-32": "^1.2.0", "readable-stream": "^4.0.0" } }, "sha512-IBWsY8xznyQrcHn8h4bC8/4ErNke5elzgG8GcqF4RFPw6aHkWWRc7Tgw6upjaTX/CT/yQgqYENkxYsTYN+hW2g=="],
 
     "create-docd": ["create-docd@workspace:create-docd"],
+
+    "create-nuxt": ["create-nuxt@4.1.1", "", { "bin": { "create-nuxt": "bin/create-nuxt.mjs" } }, "sha512-WEhhz52/r9U0Zd1Xx9REUC9VTivgJx5sGldEBb3UQ6+9rUEm4bi58d4q2AWgI9hO2Gw2KomUox9gn1UaH8PPjw=="],
 
     "croner": ["croner@11.1.0", "", {}, "sha512-M22AqGQpnUb35pzV2lu0VNH4M0DzUrcqzkI71K8u6OtbVmkIWH4Jkb+2jwqi1kAooaNezm5AbErJizspj6k4qw=="],
 
