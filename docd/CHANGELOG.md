@@ -4,9 +4,14 @@
 
 ### Patch Changes
 
-- 06e28a3: Stop querying the `landing` collection when the app has its own `app/pages/index.vue`. That collection is not defined in this case, so the search dialog's page query on `/` failed with a 404 (`POST /__nuxt_content/landing/query`) that was logged as a server error on every visit to the home page.
-  
-  This also fixes the type errors those apps saw in the layer's `docPage.ts` (`LandingCollectionItem` not exported, and `"landing"` not assignable to `"docs"`).
+- 06e28a3: **No action needed.** Apps that have their own `app/pages/index.vue` get a cleaner server log and correct types.
+
+  **Fixes**
+
+  - Apps with their own `app/pages/index.vue` no longer log a server error on every visit to the home page. The `landing` collection is not defined in that case, but the search dialog still queried it on `/`, so every hard load logged `[fatal] [POST] /__nuxt_content/landing/query: Page not found`. The page itself rendered fine. The query is now skipped when the app owns its index page.
+  - Type errors in the layer's `docPage.ts` for those apps are gone: `LandingCollectionItem` was not exported, and `"landing"` was not assignable to `"docs"`. The landing item type now resolves to `never` when the collection does not exist.
+
+  Sites that use Docd's built-in landing page are unaffected.
 
 ## 0.5.1
 
