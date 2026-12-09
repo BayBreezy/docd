@@ -8,8 +8,16 @@ export default defineNuxtModule({
   },
   setup(_options, nuxt) {
     const { resolve } = createResolver(import.meta.url);
+    const hasOwnLandingPage = landingPageExists(nuxt.options.rootDir);
 
-    if (!landingPageExists(nuxt.options.rootDir)) {
+    // `content.config.ts` only defines the landing collection when the app has no index.vue.
+    // Components that stay mounted on `/` (like the search dialog) read this to skip querying it.
+    nuxt.options.runtimeConfig.public.docd = {
+      ...nuxt.options.runtimeConfig.public.docd,
+      landingCollection: !hasOwnLandingPage,
+    };
+
+    if (!hasOwnLandingPage) {
       extendPages((pages) => {
         pages.push({
           name: "index",
