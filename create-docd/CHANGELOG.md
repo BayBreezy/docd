@@ -4,13 +4,24 @@
 
 ### Patch Changes
 
-- 08f3fde: Fix `create-docd` failing to scaffold a project. `@nuxt/cli` 4.1.1 turned `init` into a stub that only prints "moved to create-nuxt" and exits, so 0.0.12 created nothing. The scaffolder now uses `create-nuxt` directly.
+- 08f3fde: **Fixes**
+
+  - `create-docd` 0.0.12 failed to create a project and printed "Project scaffolding now lives in create-nuxt". `@nuxt/cli` 4.1.1 replaced its `init` command with that message. `create-docd` now scaffolds with `create-nuxt` directly, so `npm create docd@latest` works again.
+
+  **Dependencies**
+
+  - Replaced `@nuxt/cli` with `create-nuxt` 4.1.1.
 
 ## 0.0.12
 
 ### Patch Changes
 
-- 9be735a: Update dependencies. Docd: `nuxt` and `@nuxt/kit` 4.7.1, `@nuxt/icon`, `@nuxt/fonts`, `@nuxtjs/color-mode` 4.2, `@nuxtjs/mdc`, `@nuxtjs/mcp-toolkit`, `nuxt-og-image` 7.3, `motion-v` 2.14, `mermaid`, `shiki`, `tailwind-merge`, `@baybreezy/file-extension-icon` and `git-url-parse` 17. create-docd: `@nuxt/cli` 4.1.1. The starter now requires `nuxt` ^4.7.1.
+- 9be735a: **Known issue: this version cannot create projects. Use 0.0.13 or later.** It prints "Project scaffolding now lives in create-nuxt" and exits without creating anything.
+
+  **Dependencies**
+
+  - `@nuxt/cli` 4.1.1. This is what broke scaffolding: `init` was removed from it, and 0.0.13 replaces it with `create-nuxt`.
+  - The starter it downloads now requires `nuxt` `^4.7.1`.
 
 ## 0.0.11
 

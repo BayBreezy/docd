@@ -4,7 +4,14 @@
 
 ### Patch Changes
 
-- 9be735a: Update dependencies. Docd: `nuxt` and `@nuxt/kit` 4.7.1, `@nuxt/icon`, `@nuxt/fonts`, `@nuxtjs/color-mode` 4.2, `@nuxtjs/mdc`, `@nuxtjs/mcp-toolkit`, `nuxt-og-image` 7.3, `motion-v` 2.14, `mermaid`, `shiki`, `tailwind-merge`, `@baybreezy/file-extension-icon` and `git-url-parse` 17. create-docd: `@nuxt/cli` 4.1.1. The starter now requires `nuxt` ^4.7.1.
+- 9be735a: **No action needed.** This release only updates dependencies.
+
+  **Dependencies**
+
+  - Nuxt 4.7.1 (`nuxt` and `@nuxt/kit`), `nuxt-og-image` 7.3.1, `@nuxtjs/color-mode` 4.2, `motion-v` 2.14, `@nuxt/icon` 2.6.5, `@nuxt/fonts` 1.2.2, `@nuxtjs/mdc` 0.23.5, `@nuxtjs/mcp-toolkit` 0.24.6, `mermaid` 12.4.1, `shiki` 4.6.1, `tailwind-merge` 3.7.3, `@iconify/utils` 3.1.8 and `@baybreezy/file-extension-icon` 0.0.7.
+  - `git-url-parse` 17 (a major release). Docd only reads the owner and repository name from your git remote, and the results are unchanged for https, `ssh://` and scp-style remotes.
+  - TypeScript stays on 6, because `vue-tsc` needs the TypeScript 6 API.
+  - The starter now requires `nuxt` `^4.7.1`.
 
 ## 0.5.0
 
