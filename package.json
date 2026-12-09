@@ -39,16 +39,16 @@
     "@commitlint/types": "^21.3.0",
     "@types/node": "^26.6.11",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "nuxt": "^4.7.0",
+    "lint-staged": "^17.7.0",
+    "nuxt": "^4.7.1",
     "nuxt-component-meta": "^0.19.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "tsx": "^4.23.15",
     "typescript": "6.0.3",
     "vue": "latest",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   },
   "overrides": {
     "mdast-util-to-markdown": "2.1.2"
