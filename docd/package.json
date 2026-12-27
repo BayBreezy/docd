@@ -32,7 +32,7 @@
     "@baybreezy/file-extension-icon": "^0.0.7",
     "@iconify/utils": "^3.1.8",
     "@morev/vue-transitions": "^4.0.0",
-    "@nuxt/content": "3.17.0",
+    "@nuxt/content": "3.17.1",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
