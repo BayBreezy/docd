@@ -3,10 +3,10 @@ title: Icon List
 description: Display lists with custom icons and variants for each item.
 links:
   - title: Source Code
-    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/ProseIconList.global.vue
+    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/prose/ProseIconList.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-24
+modifiedAt: 2026-12-30
 ---
 
 ## Usage

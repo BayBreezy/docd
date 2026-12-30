@@ -3,10 +3,10 @@ title: Mermaid Diagrams
 description: Render interactive diagrams and flowcharts using Mermaid syntax with automatic theme detection and lazy loading.
 links:
   - title: Source Code
-    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/ProseMermaid.global.vue
+    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/prose/ProseMermaid.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-24
+modifiedAt: 2026-12-30
 ---
 
 ## Overview

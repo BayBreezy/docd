@@ -3,10 +3,10 @@ title: Field & Field Group
 description: Display component props or configuration options in a beautiful, readable format instead of traditional tables.
 links:
   - title: Source Code
-    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/ProseField.global.vue
+    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/prose/ProseField.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-24
+modifiedAt: 2026-12-30
 ---
 
 ## Introduction

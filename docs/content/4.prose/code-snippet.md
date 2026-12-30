@@ -7,10 +7,10 @@ componentApi:
   layout: table
 links:
   - title: Source Code
-    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/ProseCodeSnippet.global.vue
+    href: https://github.com/BayBreezy/docd/blob/main/docs/app/components/content/ProseCodeSnippet.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-24
+modifiedAt: 2026-12-30
 ---
 
 ## Overview

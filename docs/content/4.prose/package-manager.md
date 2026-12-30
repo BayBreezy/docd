@@ -3,10 +3,10 @@ title: Package Manager
 description: Display commands for multiple package managers with automatic syncing and switching.
 links:
   - title: Source Code
-    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/ProsePmInstall.global.vue
+    href: https://github.com/BayBreezy/docd/blob/main/docd/app/components/content/prose/ProsePmInstall.global.vue
     icon: lucide:code-xml
 publishedAt: 2026-04-24
-modifiedAt: 2026-04-24
+modifiedAt: 2026-12-30
 ---
 
 ## Overview
