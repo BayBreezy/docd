@@ -7,8 +7,8 @@ export default defineNuxtPlugin(() => {
    */
   const mermaidInitConfig = {
     startOnLoad: false,
+    // The font family is set by ProseMermaid, from the resolved `--font-sans`
     themeVariables: {
-      fontFamily: "var(--font-sans)",
       fontSize: "13px",
     },
     flowchart: {

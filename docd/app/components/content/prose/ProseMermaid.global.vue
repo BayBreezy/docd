@@ -51,6 +51,24 @@
   // Generate unique IDs
   const uniqueId = `mermaid-${Math.random().toString(36).substring(2, 9)}`;
   /**
+   * The `--font-sans` stack in a form Mermaid 13 accepts. It silently falls back to Arial for a
+   * value with `var()`, a `:` (as in the `@nuxt/fonts` fallback names) or over 200 characters.
+   */
+  function mermaidFontFamily() {
+    const families = getComputedStyle(document.documentElement)
+      .getPropertyValue("--font-sans")
+      .split(",")
+      .map((family) => family.trim())
+      .filter((family) => /^[\p{L}\p{N}\s'"_.-]+$/u.test(family));
+    let stack = "";
+    for (const family of families) {
+      const next = stack ? `${stack}, ${family}` : family;
+      if (next.length > 200) break;
+      stack = next;
+    }
+    return stack;
+  }
+  /**
    * Renders the Mermaid diagram with the current theme and configuration
    */
   async function renderMermaid() {
@@ -80,10 +98,16 @@
         return;
       }
 
+      const fontFamily = mermaidFontFamily();
+
       // Initialize Mermaid with current theme
       $mermaidInstance.initialize({
         ...$mermaidInitConfig,
         theme: mermaidTheme.value,
+        themeVariables: {
+          ...$mermaidInitConfig.themeVariables,
+          ...(fontFamily && { fontFamily }),
+        },
       });
 
       await nextTick();
