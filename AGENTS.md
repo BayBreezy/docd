@@ -58,7 +58,7 @@ Module order in `docd/nuxt.config.ts` is load-bearing.
 - If you add a dependency that the **client** imports, add it to `LAYER_OPTIMIZE_DEPS` in `docd/utils/optimize-deps.ts`.
 - The `NUXT_B7002 ... could not be resolved` start-up warning is a useful canary. Only `@vue/devtools-core` / `@vue/devtools-kit` (Nuxt's, not ours) should remain.
 - `typescript.hoist: ["@nuxt/content"]` is also load-bearing for isolated installs: only the layer can resolve `@nuxt/content`, so without it the app's generated collection types augment a module the layer never imports, and `Collections`/`DocsCollectionItem` are empty in type checks (types only, no runtime effect).
-- Two `@nuxtjs/mdc` versions are installed (one via `@nuxt/content`). Check `.nuxt/mdc-imports.mjs` for the one actually in use before reading its source.
+- `@nuxt/content` depends on `@nuxtjs/mdc` too, so two versions can be installed when the ranges drift apart. Check `.nuxt/mdc-imports.mjs` for the one actually in use before reading its source.
 
 ## Site URL, SEO And Sitemap
 
@@ -83,6 +83,12 @@ Many components call `useDocPage()` (including every code block via `ProsePre`),
 - Components that stay mounted across navigation (`DocsSearch` in `app.vue`, the docs layout, `DocsMobileNav`) only need the navigation tree, so they call `useDocNavigation()`, never `useDocPage()`. `useDocPage()` also loads the current page under a key built from the route at setup time. A component that outlives that route keeps refreshing the key with other routes' paths (such as `/`, which has no docs page) and leaves `null` in it, which made the first-loaded docs page show "Page not found" when you returned to it after visiting `/` (production, client navigation). To test it, hard-load a docs page, navigate to `/`, then back to that same page.
 - Anything passed to `<MDC cache-key>` must include **every prop that changes the output**. Nuxt shares data by key, so a key built from only the file made snippets of the same file with different `meta`/`title`/`start`/`offset` all render the first one (hard loads only).
 - Layout selection stays in middleware (`doc-page-layout`, `landing-page-layout`), as described above.
+
+## Mermaid
+
+- Mermaid 13 falls back to Arial, without a warning, for a `fontFamily` with `var()`, a `:` (the `@nuxt/fonts` fallback names have one) or over 200 characters. `ProseMermaid` builds an accepted stack from `--font-sans`.
+- It keeps the theme colors and font as CSS variables in each SVG's `style` attribute. Overwriting that attribute turns the diagram black.
+- Check diagrams by looking at them. SVG counts and console errors do not show a wrong font or missing styles.
 
 ## Layout Selection
 
