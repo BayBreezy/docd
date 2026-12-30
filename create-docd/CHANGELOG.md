@@ -1,5 +1,11 @@
 # create-docd
 
+## 0.0.14
+
+### Patch Changes
+
+- 3529500: Update `create-nuxt` to 4.2.0 and `@clack/prompts` to 1.9.1.
+
 ## 0.0.13
 
 ### Patch Changes
