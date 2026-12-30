@@ -1,7 +1,8 @@
 version: 2
 updates:
-  # Root workspace
-  - package-ecosystem: npm
+  # One entry for the root and every workspace. The `bun` ecosystem updates `bun.lock` too, which the
+  # `npm` one does not, so its pull requests failed `bun install --frozen-lockfile` in CI.
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
@@ -32,45 +33,6 @@ updates:
       # vue-tsc (bun run typecheck) needs the TypeScript 6 API. TypeScript 7 is the Go port.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-
-  # docd layer package
-  - package-ecosystem: npm
-    directory: /docd
-    schedule:
-      interval: weekly
-      day: sunday
-      time: "09:00"
-      timezone: America/Jamaica
-    open-pull-requests-limit: 10
-    groups:
-      nuxt:
-        patterns:
-          - "nuxt"
-          - "@nuxt/*"
-          - "@nuxtjs/*"
-      tailwind:
-        patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "tailwind-*"
-          - "tw-*"
-      vueuse:
-        patterns:
-          - "@vueuse/*"
-    ignore:
-      # vue-tsc (bun run typecheck) needs the TypeScript 6 API. TypeScript 7 is the Go port.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-
-  # create-docd scaffolder
-  - package-ecosystem: npm
-    directory: /create-docd
-    schedule:
-      interval: weekly
-      day: sunday
-      time: "09:00"
-      timezone: America/Jamaica
-    open-pull-requests-limit: 5
 
   # GitHub Actions
   - package-ecosystem: github-actions
