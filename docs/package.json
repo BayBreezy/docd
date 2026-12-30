@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@baybreezy/docd": "workspace:*",
-    "@iconify-json/lucide": "^1.2.165",
-    "@iconify-json/material-icon-theme": "^1.2.78",
-    "@iconify-json/simple-icons": "^1.2.106",
-    "@takumi-rs/core": "^2.22.1",
+    "@iconify-json/lucide": "^1.2.170",
+    "@iconify-json/material-icon-theme": "^1.2.79",
+    "@iconify-json/simple-icons": "^1.2.108",
+    "@takumi-rs/core": "^2.26.0",
     "nuxt-studio": "1.8.2"
   },
   "devDependencies": {
@@ -23,5 +23,5 @@
     "vue": "latest",
     "vue-router": "latest"
   },
-  "packageManager": "bun@1.4.3"
+  "packageManager": "bun@1.5.0"
 }
