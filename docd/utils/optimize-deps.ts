@@ -36,6 +36,24 @@ export function getStudioOptimizeDeps(rootDir: string): string[] {
 }
 
 /**
+ * The `optimizeDeps` entries for the Shiki modules imported by the highlighter file that
+ * `@nuxtjs/mdc` generates. They are read from the file because they depend on the languages, themes
+ * and engine of the app. Each entry resolves through the package that depends on it.
+ */
+export function getShikiOptimizeDeps(highlighter: string, layerName: string): string[] {
+  const imports = highlighter.matchAll(
+    /(?:from\s*|import\s*\(\s*)["']((?:@shikijs|shiki)\/[^"']+)["']/g
+  );
+  const ids = new Set(Array.from(imports, (match) => match[1]!));
+
+  return Array.from(ids, (id) => {
+    if (id.startsWith("shiki/")) return `${layerName} > ${id}`;
+    const parent = id === "@shikijs/transformers" ? "@nuxtjs/mdc" : "shiki";
+    return `${layerName} > ${parent} > ${id}`;
+  });
+}
+
+/**
  * Dependencies of the layer that Vite should pre-bundle in dev.
  * Listed here so the config module and the optimize-deps module agree on which entries are the layer's.
  */
