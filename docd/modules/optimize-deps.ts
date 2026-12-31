@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 
 import { defineNuxtModule, extendViteConfig } from "@nuxt/kit";
 
-import { LAYER_NESTED_OPTIMIZE_DEPS_PARENTS, LAYER_OPTIMIZE_DEPS } from "../utils/optimize-deps";
+import {
+  getShikiOptimizeDeps,
+  LAYER_NESTED_OPTIMIZE_DEPS_PARENTS,
+  LAYER_OPTIMIZE_DEPS,
+} from "../utils/optimize-deps";
 
 const layerName: string = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf-8")
@@ -15,14 +19,31 @@ const layerName: string = JSON.parse(
  * being highlighted in the browser). Prefixing the entries with the layer name makes Vite resolve
  * them through the layer instead.
  *
+ * It also adds the Shiki modules of the MDC highlighter, which Vite would otherwise discover while
+ * the app is running and reload the page for.
+ *
  * This module must be registered after the modules that add their own entries.
  */
 export default defineNuxtModule({
   meta: {
     name: "docd:optimize-deps",
   },
-  setup() {
+  setup(_options, nuxt) {
     const layerDeps = new Set(LAYER_OPTIMIZE_DEPS);
+    let shikiDeps: string[] = [];
+
+    // Once every module is set up, so the languages and themes they add are included
+    nuxt.hook("modules:done", async () => {
+      const template = nuxt.options.build.templates.find(
+        (item) => item.filename === "mdc-highlighter.mjs"
+      );
+      const highlighter = await template?.getContents?.({
+        nuxt,
+        app: nuxt.apps.default!,
+        options: template.options!,
+      });
+      shikiDeps = getShikiOptimizeDeps(highlighter ?? "", layerName);
+    });
 
     extendViteConfig((config) => {
       const include = config.optimizeDeps?.include;
@@ -36,6 +57,7 @@ export default defineNuxtModule({
         );
         return isLayerDep || isNestedLayerDep ? `${layerName} > ${id}` : id;
       });
+      config.optimizeDeps!.include.push(...shikiDeps);
     });
   },
 });
