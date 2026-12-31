@@ -3,7 +3,11 @@ import { defu } from "defu";
 
 import { getGitBranch, getGitEnv, getLocalGitInfo } from "../utils/git";
 import { getPackageJsonMetadata, resolveSiteURL } from "../utils/meta";
-import { LAYER_OPTIMIZE_DEPS } from "../utils/optimize-deps";
+import {
+  getDevtoolsOptimizeDeps,
+  getStudioOptimizeDeps,
+  LAYER_OPTIMIZE_DEPS,
+} from "../utils/optimize-deps";
 
 export default defineNuxtModule({
   meta: {
@@ -32,9 +36,8 @@ export default defineNuxtModule({
     nuxt.options.vite.optimizeDeps = defu(nuxt.options.vite.optimizeDeps, {
       include: [
         ...LAYER_OPTIMIZE_DEPS,
-        "@vue/devtools-core",
-        "@vue/devtools-kit",
-        "nuxt-studio > slugify",
+        ...getDevtoolsOptimizeDeps(dir),
+        ...getStudioOptimizeDeps(dir),
       ],
     });
 
